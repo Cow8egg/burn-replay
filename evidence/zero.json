@@ -1,0 +1,85 @@
+{
+  "policy": {
+    "slo_ppm": 999000,
+    "fast": {
+      "long_minutes": 60,
+      "short_minutes": 5,
+      "burn_milli": 14400
+    },
+    "slow": {
+      "long_minutes": 360,
+      "short_minutes": 30,
+      "burn_milli": 6000
+    }
+  },
+  "services": [
+    {
+      "name": "checkout",
+      "dual": {
+        "runs": [
+          {
+            "first": "2026-01-01T00:01Z",
+            "last": "2026-01-01T00:59Z",
+            "decision": "unknown"
+          },
+          {
+            "first": "2026-01-01T01:00Z",
+            "last": "2026-01-01T01:02Z",
+            "decision": "firing"
+          },
+          {
+            "first": "2026-01-01T01:03Z",
+            "last": "2026-01-01T01:21Z",
+            "decision": "unknown"
+          },
+          {
+            "first": "2026-01-01T01:22Z",
+            "last": "2026-01-01T01:30Z",
+            "decision": "quiet"
+          }
+        ],
+        "pages": [
+          {
+            "opened": "2026-01-01T01:00Z",
+            "resolved": "2026-01-01T01:22Z"
+          }
+        ]
+      },
+      "single": {
+        "runs": [
+          {
+            "first": "2026-01-01T00:01Z",
+            "last": "2026-01-01T00:59Z",
+            "decision": "unknown"
+          },
+          {
+            "first": "2026-01-01T01:00Z",
+            "last": "2026-01-01T01:17Z",
+            "decision": "firing"
+          },
+          {
+            "first": "2026-01-01T01:18Z",
+            "last": "2026-01-01T01:30Z",
+            "decision": "quiet"
+          }
+        ],
+        "pages": [
+          {
+            "opened": "2026-01-01T01:00Z",
+            "resolved": "2026-01-01T01:18Z"
+          }
+        ]
+      },
+      "last": {
+        "windows": [
+          "quiet",
+          "quiet",
+          "unknown",
+          "quiet"
+        ],
+        "dual": "quiet",
+        "single": "quiet"
+      }
+    }
+  ]
+}

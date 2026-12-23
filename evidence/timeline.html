@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Burn replay · Paging decisions</title>
+<style>
+body{background:#f2f6f7;color:#193348;font:1rem/1.5 system-ui;margin:0}
+main{max-width:60rem;margin:auto;padding:2vw}h1,h2,h3{letter-spacing:-.03em}
+h2{border-top:2px solid;padding-top:1em;overflow-wrap:anywhere}
+section{padding:1em;background:white;border-radius:.6em;margin-bottom:1em;overflow:auto}
+h3{margin-top:0}table{width:100%;margin:1em 0;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #dfe5ec;padding:.45em}summary{cursor:pointer;text-decoration:underline}
+.bar{display:flex;height:1.4em}.Quiet{background:#007566}.Firing{background:#b12723}.Unknown{background:#5b6472}
+b{padding:.1em .4em;color:white}pre{overflow:auto}
+</style></head>
+<body><main><h1>Paging decisions</h1>
+<p><b class="Quiet">Quiet</b> <b class="Firing">Firing</b> <b class="Unknown">Unknown</b></p>
+<p>Bars show decisions over time. An open page stays open through unknown intervals.</p>
+<details><summary>Policy settings</summary><pre>{
+  &quot;slo_ppm&quot;: 999000,
+  &quot;fast&quot;: {
+    &quot;long_minutes&quot;: 60,
+    &quot;short_minutes&quot;: 5,
+    &quot;burn_milli&quot;: 14400
+  },
+  &quot;slow&quot;: {
+    &quot;long_minutes&quot;: 360,
+    &quot;short_minutes&quot;: 30,
+    &quot;burn_milli&quot;: 6000
+  }
+}</pre></details><h2>checkout</h2><p>2026-01-01T00:01Z → 2026-01-02T00:00Z · UTC bucket ends</p><section><h3>Dual window · 4 pages</h3><div class=bar aria-hidden=true><span class=Unknown style='flex:29'></span><span class=Quiet style='flex:331'></span><span class=Firing style='flex:5'></span><span class=Quiet style='flex:120'></span><span class=Firing style='flex:53'></span><span class=Quiet style='flex:204'></span><span class=Firing style='flex:116'></span><span class=Quiet style='flex:132'></span><span class=Firing style='flex:97'></span><span class=Quiet style='flex:353'></span></div><table><thead><tr><th>Page</th><th>Opened</th><th>Resolved</th></tr></thead><tbody><tr><td>1</td><td>2026-01-01T06:01Z</td><td>2026-01-01T06:06Z</td></tr><tr><td>2</td><td>2026-01-01T08:06Z</td><td>2026-01-01T08:59Z</td></tr><tr><td>3</td><td>2026-01-01T12:23Z</td><td>2026-01-01T14:19Z</td></tr><tr><td>4</td><td>2026-01-01T16:31Z</td><td>2026-01-01T18:08Z</td></tr></tbody></table><table><thead><tr><th>Event</th><th>Start → end</th><th>First page delay</th></tr></thead><tbody><tr><td>Brief spike</td><td>2026-01-01T06:00Z → 2026-01-01T06:01Z</td><td>1 min</td></tr><tr><td>Outage</td><td>2026-01-01T08:00Z → 2026-01-01T08:30Z</td><td>6 min</td></tr><tr><td>Sustained degradation</td><td>2026-01-01T12:00Z → 2026-01-01T18:00Z</td><td>23 min</td></tr></tbody></table><details><summary>All decisions by bucket end</summary><table><thead><tr><th>Decision</th><th>First</th><th>Last</th></tr></thead><tbody><tr><td>Unknown</td><td>2026-01-01T00:01Z</td><td>2026-01-01T00:29Z</td></tr><tr><td>Quiet</td><td>2026-01-01T00:30Z</td><td>2026-01-01T06:00Z</td></tr><tr><td>Firing</td><td>2026-01-01T06:01Z</td><td>2026-01-01T06:05Z</td></tr><tr><td>Quiet</td><td>2026-01-01T06:06Z</td><td>2026-01-01T08:05Z</td></tr><tr><td>Firing</td><td>2026-01-01T08:06Z</td><td>2026-01-01T08:58Z</td></tr><tr><td>Quiet</td><td>2026-01-01T08:59Z</td><td>2026-01-01T12:22Z</td></tr><tr><td>Firing</td><td>2026-01-01T12:23Z</td><td>2026-01-01T14:18Z</td></tr><tr><td>Quiet</td><td>2026-01-01T14:19Z</td><td>2026-01-01T16:30Z</td></tr><tr><td>Firing</td><td>2026-01-01T16:31Z</td><td>2026-01-01T18:07Z</td></tr><tr><td>Quiet</td><td>2026-01-01T18:08Z</td><td>2026-01-02T00:00Z</td></tr></tbody></table></details></section>
+<section><h3>Fast long window only · 2 pages</h3><div class=bar aria-hidden=true><span class=Unknown style='flex:59'></span><span class=Quiet style='flex:301'></span><span class=Firing style='flex:27'></span><span class=Quiet style='flex:100'></span><span class=Firing style='flex:73'></span><span class=Quiet style='flex:880'></span></div><table><thead><tr><th>Page</th><th>Opened</th><th>Resolved</th></tr></thead><tbody><tr><td>1</td><td>2026-01-01T06:01Z</td><td>2026-01-01T06:28Z</td></tr><tr><td>2</td><td>2026-01-01T08:08Z</td><td>2026-01-01T09:21Z</td></tr></tbody></table><table><thead><tr><th>Event</th><th>Start → end</th><th>First page delay</th></tr></thead><tbody><tr><td>Brief spike</td><td>2026-01-01T06:00Z → 2026-01-01T06:01Z</td><td>1 min</td></tr><tr><td>Outage</td><td>2026-01-01T08:00Z → 2026-01-01T08:30Z</td><td>8 min</td></tr><tr><td>Sustained degradation</td><td>2026-01-01T12:00Z → 2026-01-01T18:00Z</td><td>No page</td></tr></tbody></table><details><summary>All decisions by bucket end</summary><table><thead><tr><th>Decision</th><th>First</th><th>Last</th></tr></thead><tbody><tr><td>Unknown</td><td>2026-01-01T00:01Z</td><td>2026-01-01T00:59Z</td></tr><tr><td>Quiet</td><td>2026-01-01T01:00Z</td><td>2026-01-01T06:00Z</td></tr><tr><td>Firing</td><td>2026-01-01T06:01Z</td><td>2026-01-01T06:27Z</td></tr><tr><td>Quiet</td><td>2026-01-01T06:28Z</td><td>2026-01-01T08:07Z</td></tr><tr><td>Firing</td><td>2026-01-01T08:08Z</td><td>2026-01-01T09:20Z</td></tr><tr><td>Quiet</td><td>2026-01-01T09:21Z</td><td>2026-01-02T00:00Z</td></tr></tbody></table></details></section>
+</main></body></html>

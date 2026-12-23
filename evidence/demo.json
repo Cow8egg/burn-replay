@@ -1,0 +1,186 @@
+{
+  "policy": {
+    "slo_ppm": 999000,
+    "fast": {
+      "long_minutes": 60,
+      "short_minutes": 5,
+      "burn_milli": 14400
+    },
+    "slow": {
+      "long_minutes": 360,
+      "short_minutes": 30,
+      "burn_milli": 6000
+    }
+  },
+  "services": [
+    {
+      "name": "checkout",
+      "dual": {
+        "runs": [
+          {
+            "first": "2026-01-01T00:01Z",
+            "last": "2026-01-01T00:29Z",
+            "decision": "unknown"
+          },
+          {
+            "first": "2026-01-01T00:30Z",
+            "last": "2026-01-01T06:00Z",
+            "decision": "quiet"
+          },
+          {
+            "first": "2026-01-01T06:01Z",
+            "last": "2026-01-01T06:05Z",
+            "decision": "firing"
+          },
+          {
+            "first": "2026-01-01T06:06Z",
+            "last": "2026-01-01T08:05Z",
+            "decision": "quiet"
+          },
+          {
+            "first": "2026-01-01T08:06Z",
+            "last": "2026-01-01T08:58Z",
+            "decision": "firing"
+          },
+          {
+            "first": "2026-01-01T08:59Z",
+            "last": "2026-01-01T12:22Z",
+            "decision": "quiet"
+          },
+          {
+            "first": "2026-01-01T12:23Z",
+            "last": "2026-01-01T14:18Z",
+            "decision": "firing"
+          },
+          {
+            "first": "2026-01-01T14:19Z",
+            "last": "2026-01-01T16:30Z",
+            "decision": "quiet"
+          },
+          {
+            "first": "2026-01-01T16:31Z",
+            "last": "2026-01-01T18:07Z",
+            "decision": "firing"
+          },
+          {
+            "first": "2026-01-01T18:08Z",
+            "last": "2026-01-02T00:00Z",
+            "decision": "quiet"
+          }
+        ],
+        "pages": [
+          {
+            "opened": "2026-01-01T06:01Z",
+            "resolved": "2026-01-01T06:06Z"
+          },
+          {
+            "opened": "2026-01-01T08:06Z",
+            "resolved": "2026-01-01T08:59Z"
+          },
+          {
+            "opened": "2026-01-01T12:23Z",
+            "resolved": "2026-01-01T14:19Z"
+          },
+          {
+            "opened": "2026-01-01T16:31Z",
+            "resolved": "2026-01-01T18:08Z"
+          }
+        ],
+        "labels": [
+          {
+            "event": "Brief spike",
+            "start": "2026-01-01T06:00Z",
+            "end": "2026-01-01T06:01Z",
+            "delay_minutes": 1
+          },
+          {
+            "event": "Outage",
+            "start": "2026-01-01T08:00Z",
+            "end": "2026-01-01T08:30Z",
+            "delay_minutes": 6
+          },
+          {
+            "event": "Sustained degradation",
+            "start": "2026-01-01T12:00Z",
+            "end": "2026-01-01T18:00Z",
+            "delay_minutes": 23
+          }
+        ]
+      },
+      "single": {
+        "runs": [
+          {
+            "first": "2026-01-01T00:01Z",
+            "last": "2026-01-01T00:59Z",
+            "decision": "unknown"
+          },
+          {
+            "first": "2026-01-01T01:00Z",
+            "last": "2026-01-01T06:00Z",
+            "decision": "quiet"
+          },
+          {
+            "first": "2026-01-01T06:01Z",
+            "last": "2026-01-01T06:27Z",
+            "decision": "firing"
+          },
+          {
+            "first": "2026-01-01T06:28Z",
+            "last": "2026-01-01T08:07Z",
+            "decision": "quiet"
+          },
+          {
+            "first": "2026-01-01T08:08Z",
+            "last": "2026-01-01T09:20Z",
+            "decision": "firing"
+          },
+          {
+            "first": "2026-01-01T09:21Z",
+            "last": "2026-01-02T00:00Z",
+            "decision": "quiet"
+          }
+        ],
+        "pages": [
+          {
+            "opened": "2026-01-01T06:01Z",
+            "resolved": "2026-01-01T06:28Z"
+          },
+          {
+            "opened": "2026-01-01T08:08Z",
+            "resolved": "2026-01-01T09:21Z"
+          }
+        ],
+        "labels": [
+          {
+            "event": "Brief spike",
+            "start": "2026-01-01T06:00Z",
+            "end": "2026-01-01T06:01Z",
+            "delay_minutes": 1
+          },
+          {
+            "event": "Outage",
+            "start": "2026-01-01T08:00Z",
+            "end": "2026-01-01T08:30Z",
+            "delay_minutes": 8
+          },
+          {
+            "event": "Sustained degradation",
+            "start": "2026-01-01T12:00Z",
+            "end": "2026-01-01T18:00Z",
+            "delay_minutes": null
+          }
+        ]
+      },
+      "last": {
+        "windows": [
+          "quiet",
+          "quiet",
+          "quiet",
+          "quiet"
+        ],
+        "dual": "quiet",
+        "single": "quiet"
+      }
+    }
+  ]
+}
