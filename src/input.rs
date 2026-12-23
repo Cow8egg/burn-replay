@@ -1,24 +1,30 @@
 //! One schema, with strictly increasing UTC bucket ends within each service.
 use crate::engine::Counts;
-use chrono::{DateTime, NaiveDateTime};
 use std::collections::BTreeMap;
+use time::{OffsetDateTime, PrimitiveDateTime, macros::format_description};
 
 pub(crate) type Streams = BTreeMap<String, Vec<(i64, Counts)>>;
 
+const UTC_MINUTE: &[time::format_description::BorrowedFormatItem<'static>] =
+    format_description!("[year]-[month]-[day]T[hour]:[minute]Z");
+
 pub(crate) fn stamp(minute: i64) -> String {
-    DateTime::from_timestamp(minute * 60, 0)
+    OffsetDateTime::from_unix_timestamp(minute * 60)
         .unwrap()
-        .format("%Y-%m-%dT%H:%MZ")
-        .to_string()
+        .format(UTC_MINUTE)
+        .unwrap()
 }
 
 pub(crate) fn minute(value: &str) -> Option<i64> {
-    let time = NaiveDateTime::parse_from_str(value, "%Y-%m-%dT%H:%MZ")
+    if value.len() != 17 {
+        return None;
+    }
+    let time = PrimitiveDateTime::parse(value, UTC_MINUTE)
         .ok()?
-        .and_utc()
-        .timestamp()
+        .assume_utc()
+        .unix_timestamp()
         / 60;
-    (value.len() == 17 && stamp(time) == value).then_some(time)
+    (stamp(time) == value).then_some(time)
 }
 
 /// Parse bounded CSV bytes without including source values in diagnostics.
@@ -75,4 +81,18 @@ pub(crate) fn parse(data: &[u8]) -> Result<Streams, String> {
         return Err("no data records".into());
     }
     Ok(services)
+}
+
+#[test]
+fn utc_minute_round_trips_at_calendar_boundaries() {
+    for value in [
+        "0000-01-01T00:00Z",
+        "1969-12-31T23:59Z",
+        "2000-02-29T12:04Z",
+        "9999-12-31T23:59Z",
+    ] {
+        assert_eq!(stamp(minute(value).unwrap()), value);
+    }
+    assert_eq!(minute("1900-02-29T00:00Z"), None);
+    assert_eq!(minute("2026-03-29T24:00Z"), None);
 }

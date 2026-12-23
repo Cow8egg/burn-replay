@@ -20,3 +20,7 @@ inspect already removed files, process memory, remote state or arbitrary
 binary formats. Keep sensitive jobs isolated and avoid logging credentials.
 If a real credential appears, stop publishing, revoke it, review affected
 history and logs privately, and rescan before release.
+
+Use Python 3.11+ for the additional OSV check. It sends the public crate names
+and versions from Cargo.lock and also catches maintenance advisories without a
+severity score. The runtime never performs this query.

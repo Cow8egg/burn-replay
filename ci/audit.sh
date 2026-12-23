@@ -12,3 +12,26 @@ if [[ -n ${CI:-} || ! -x $(command -v trivy || true) ]]; then
   export PATH="$scratch:$PATH"
 fi
 trivy fs --scanners vuln,misconfig --severity HIGH,CRITICAL --exit-code 1 .
+# Include maintenance advisories that do not have a CVSS severity.
+python3 - <<'PY'
+import json
+import tomllib
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+locked = tomllib.loads(Path("Cargo.lock").read_text())["package"]
+queries = [{"package": {"name": pkg["name"], "ecosystem": "crates.io"}, "version": pkg["version"]}
+           for pkg in locked if "source" in pkg]
+request = Request("https://api.osv.dev/v1/querybatch", json.dumps({"queries": queries}).encode(),
+                  {"Content-Type": "application/json"})
+with urlopen(request, timeout=60) as response:
+    results = json.load(response)["results"]
+if not queries or len(results) != len(queries):
+    raise SystemExit("OSV inventory incomplete")
+for item, result in zip(queries, results):
+    for advisory in result.get("vulns", []):
+        print(item["package"]["name"], advisory["id"])
+if any(results):
+    raise SystemExit("Review OSV advisories before release")
+print("Checked locked crates:", len(results))
+PY
